@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вітальна листівка</title>
-<meta name="claude:search" content="Зимова вітальна листівка з побажаннями та анімованими сніжинками, що падають на темно-зеленому нічному тлі. Має ілюстрацію засніжених ялинок і пагорбів та кнопку, що посилює снігопад. Схожа на новорічну чи різдвяну листівку.">
+<meta name="claude:search" content="Зимова вітальна листівка з побажаннями та анімованими сніжинками, що падають на синьому нічному тлі. Має велику прикрашену ялинку з зіркою та вогниками, засніжені пагорби і пагорбів та кнопку, що посилює снігопад. Схожа на новорічну чи різдвяну листівку.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b3b3a;--deep:#062524;--snow:#f4fbff;--red:#e63946;--soft:#bfe3e0}
+:root{color-scheme:dark;--bg:#1650a0;--deep:#0a2457;--snow:#f4fbff;--red:#e63946;--soft:#cfe2ff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% 20%,#14605d 0%,var(--bg) 45%,var(--deep) 100%);color:var(--snow);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#2f7fd6 0%,var(--bg) 45%,var(--deep) 100%);color:var(--snow);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #back{z-index:0}#front{z-index:3}
+svg.tree{position:fixed;right:4vw;bottom:2vh;height:min(58vh,520px);width:auto;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,30,.35))}
+.lamp{animation:blink 1.6s ease-in-out infinite}.lamp:nth-child(2n){animation-delay:.5s}.lamp:nth-child(3n){animation-delay:1s}
+.star{transform-origin:150px 32px;animation:glow 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}@keyframes glow{50%{transform:scale(1.15);opacity:.85}}
+@media(max-width:700px){svg.tree{height:30vh;right:2vw}}
+@media(prefers-reduced-motion:reduce){.lamp,.star{animation:none}}
 svg.land{position:fixed;left:0;bottom:0;width:100%;height:42vh;z-index:1}
 main{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding:24px 16px 30vh}
 .card{max-width:560px;text-align:center;animation:rise 1.4s ease-out both}
@@ -36,14 +42,24 @@ button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
   <g fill="#0f4d3a">
     <path d="M130 250 l-55 70 h30 l-40 50 h130 l-40 -50 h30z"/>
     <path d="M220 270 l-40 52 h22 l-30 38 h96 l-30 -38 h22z"/>
-    <path d="M980 230 l-60 78 h33 l-44 55 h142 l-44 -55 h33z"/>
-    <path d="M1085 262 l-42 54 h24 l-32 40 h100 l-32 -40 h24z"/>
   </g>
   <g fill="#f4fbff">
-    <path d="M130 250 l-22 28 q22 8 44 0z"/><path d="M980 230 l-24 31 q24 8 48 0z"/>
-    <path d="M220 270 l-16 21 q16 6 32 0z"/><path d="M1085 262 l-17 22 q17 6 34 0z"/>
+    <path d="M130 250 l-22 28 q22 8 44 0z"/>
+    <path d="M220 270 l-16 21 q16 6 32 0z"/>
   </g>
-  <circle cx="130" cy="246" r="6" fill="#ffd166"/><circle cx="980" cy="226" r="6" fill="#ffd166"/>
+  <circle cx="130" cy="246" r="6" fill="#ffd166"/>
+</svg>
+<svg class="tree" viewBox="0 0 300 420" aria-hidden="true">
+  <rect x="132" y="360" width="36" height="50" rx="4" fill="#6b3f22"/>
+  <path d="M150 50 L60 170 H105 L35 270 H95 L15 375 H285 L205 270 H265 L195 170 H240Z" fill="#127a4a"/>
+  <path d="M150 50 L105 110 Q150 125 195 110Z M90 190 Q150 215 210 190 L195 170 H105Z M60 290 Q150 320 240 290 L205 270 H95Z" fill="#f4fbff" opacity=".9"/>
+  <path d="M95 150 Q150 175 205 145 M70 240 Q150 270 235 235 M45 335 Q150 365 260 330" stroke="#ffd166" stroke-width="4" fill="none"/>
+  <g>
+    <circle class="lamp" cx="120" cy="140" r="8" fill="#e63946"/><circle class="lamp" cx="180" cy="150" r="8" fill="#4cc9f0"/>
+    <circle class="lamp" cx="100" cy="225" r="9" fill="#ffd166"/><circle class="lamp" cx="160" cy="250" r="9" fill="#e63946"/><circle class="lamp" cx="215" cy="232" r="9" fill="#c77dff"/>
+    <circle class="lamp" cx="75" cy="330" r="10" fill="#4cc9f0"/><circle class="lamp" cx="135" cy="345" r="10" fill="#ffd166"/><circle class="lamp" cx="195" cy="340" r="10" fill="#e63946"/><circle class="lamp" cx="250" cy="325" r="10" fill="#ffd166"/>
+  </g>
+  <path class="star" d="M150 6 l8 18 20 2 -15 13 5 20 -18 -11 -18 11 5 -20 -15 -13 20 -2z" fill="#ffd166"/>
 </svg>
 <canvas id="front"></canvas>
 <main>
