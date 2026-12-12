@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вітальна листівка</title>
+<meta name="claude:search" content="Зимова вітальна листівка з побажаннями та анімованими сніжинками, що падають на синьому нічному тлі. Має велику природну смереку з легким снігом, теплими вогниками та зіркою, засніжені пагорби і пагорбів та кнопку, що посилює снігопад. Схожа на новорічну чи різдвяну листівку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1650a0;--deep:#0a2457;--snow:#f4fbff;--red:#e63946;--soft:#cfe2ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#2f7fd6 0%,var(--bg) 45%,var(--deep) 100%);color:var(--snow);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{z-index:0}#front{z-index:3}
+svg.tree{position:fixed;right:4vw;bottom:2vh;height:min(58vh,520px);width:auto;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,30,.35))}
+.lamp{animation:blink 2.2s ease-in-out infinite}.lamp:nth-child(2n){animation-delay:.5s}.lamp:nth-child(3n){animation-delay:1s}
+.star{transform-origin:150px 26px;animation:glow 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}@keyframes glow{50%{transform:scale(1.15);opacity:.85}}
+@media(max-width:700px){svg.tree{height:30vh;right:2vw}}
+@media(prefers-reduced-motion:reduce){.lamp,.star{animation:none}}
+svg.land{position:fixed;left:0;bottom:0;width:100%;height:42vh;z-index:1}
+main{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding:24px 16px 30vh}
+.card{max-width:560px;text-align:center;animation:rise 1.4s ease-out both}
+.hi{margin:0;font-size:clamp(16px,2.4vw,19px);color:var(--soft)}
+h1{margin:.1em 0 .15em;font:400 clamp(44px,9vw,84px)/1.05 "Great Vibes",cursive;color:var(--snow);text-shadow:0 0 24px rgba(255,255,255,.35)}
+.wish{margin:0 auto 1.4em;max-width:30em}
+.wish b{color:#ff8a93}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:10px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(230,57,70,.4);transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="back"></canvas>
+<svg class="land" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 230 Q300 150 600 220 T1200 200 V400 H0Z" fill="#d9eef0"/>
+  <path d="M0 290 Q350 220 700 290 T1200 270 V400 H0Z" fill="#f4fbff"/>
+  <g id="small"></g>
+</svg>
+<svg class="tree" id="tree" viewBox="0 0 300 420" aria-hidden="true">
+  <defs>
+    <linearGradient id="nd" x1="0" x2="1"><stop offset="0" stop-color="#2f7a4c"/><stop offset=".55" stop-color="#1b5535"/><stop offset="1" stop-color="#0e3522"/></linearGradient>
+    <radialGradient id="lg"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#ffd166"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M141 330 L138 408 Q150 413 162 408 L159 330Z" fill="#4a2c17"/>
+  <g id="boughs"></g><g id="lights"></g>
+  <path class="star" d="M150 8 l5.5 12 13 1.4 -9.8 8.8 2.8 12.8 -11.5 -6.7 -11.5 6.7 2.8 -12.8 -9.8 -8.8 13 -1.4z" fill="#ffd970"/>
+</svg>
+<canvas id="front"></canvas>
+<main>
+  <div class="card">
+    <p class="hi">Сердечно вітаємо</p>
+    <h1>József Trescsula</h1>
+    <p class="wish">Нехай зима принесе тепло рідних сердець, а новий рік — <b>здоров'я</b>, <b>радість</b> і багато щасливих днів. Хай кожна сніжинка несе маленьке диво саме для тебе!</p>
+    <button id="more" type="button">Більше снігу ❄</button>
+  </div>
+</main>
+<script>
+{
+let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const spruce=(n)=>{
+const top=34,base=372,H=base-top;let bough='',snow='';
+for(let k=0;k<n;k++){
+  const yb=top+H*(k+1)/n,yt=k?yb-H/n*1.9:top,w=14+(yb-top)/H*124,pts=[[150,yt]];
+  const side=(dir)=>{const a=[];for(let i=1;i<=7;i++){const t=i/7,y=yt+(yb-yt)*t,x=150+dir*w*Math.pow(t,1.1);a.push([x+dir*(r()*4),y-3-r()*5],[x-dir*(2+r()*5),y+r()*3])}return a};
+  const R=side(1),L=side(-1).reverse();
+  const tipR=[150+w+3+r()*4,yb+4+r()*5],tipL=[150-w-3-r()*4,yb+4+r()*5];
+  const bottom=[],s=Math.max(3,Math.round(w/9));
+  for(let j=1;j<s;j++){const x=150+w-2*w*j/s;bottom.push([x+4,yb-4-r()*6],[x,yb+3+r()*8]);if(r()<.45)snow+=`<ellipse cx="${(x+3).toFixed(1)}" cy="${(yb-6-r()*4).toFixed(1)}" rx="${(3+r()*4).toFixed(1)}" ry="1.6" fill="#eef6ff" opacity=".75"/>`}
+  const all=[...pts,...R,tipR,...bottom,tipL,...L].map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+  bough+=`<path d="M${all}Z" fill="#0b2c1c" transform="translate(0 4)"/><path d="M${all}Z" fill="url(#nd)"/>`;
+  if(r()<.7)snow+=`<ellipse cx="${(150+w*.75).toFixed(1)}" cy="${(yb-2).toFixed(1)}" rx="${(4+r()*4).toFixed(1)}" ry="1.8" fill="#f4fbff" opacity=".85"/><ellipse cx="${(150-w*.7).toFixed(1)}" cy="${(yb-1).toFixed(1)}" rx="${(4+r()*4).toFixed(1)}" ry="1.8" fill="#f4fbff" opacity=".85"/>`;
+}
+return bough+snow};
+const top=34,H=338;let lights='';
+const big=spruce(9);
+const trunk='<path d="M141 330 L138 408 Q150 413 162 408 L159 330Z" fill="#4a2c17"/>';
+document.getElementById('small').innerHTML=[[130,248,.37],[220,270,.28]].map(([x,y,k])=>`<g transform="translate(${x-150*k} ${y-34*k}) scale(${k})">${trunk}${spruce(7)}</g>`).join('');
+for(let i=0;i<30;i++){const t=.12+r()*.86,y=top+H*t,w=(14+t*124)*.85,x=150+(r()*2-1)*w;
+  lights+=`<g class="lamp"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="url(#lg)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="#fff8de"/></g>`}
+const c=['#b3202d','#c9962b','#9e1b2a'];
+for(let i=0;i<9;i++){const t=.25+r()*.7,y=top+H*t+4,w=(14+t*124)*.75,x=150+(r()*2-1)*w,col=c[i%3];
+  lights+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="${col}"/><circle cx="${(x-1.5).toFixed(1)}" cy="${(y-1.6).toFixed(1)}" r="1.3" fill="#fff" opacity=".7"/>`}
+document.getElementById('boughs').innerHTML=big;
+document.getElementById('lights').innerHTML=lights;
+}
+</script>
+<script>
+{
+const layers=[document.getElementById('back'),document.getElementById('front')].map(c=>({c,x:c.getContext('2d')}));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,flakes=[];
+const make=(top)=>{const front=Math.random()<.3;return{l:front?1:0,x:Math.random()*W,y:top?-10:Math.random()*H,r:front?2.5+Math.random()*3.5:1+Math.random()*2.2,s:front?.9+Math.random()*1.2:.4+Math.random()*.7,d:Math.random()*6.28,a:.5+Math.random()*.5}};
+const size=()=>{W=innerWidth;H=innerHeight;const p=devicePixelRatio||1;for(const L of layers){L.c.width=W*p;L.c.height=H*p;L.x.setTransform(p,0,0,p,0,0)}};
+const fill=(n)=>{for(let i=0;i<n;i++)flakes.push(make(false))};
+const draw=()=>{
+  for(const L of layers)L.x.clearRect(0,0,W,H);
+  for(const f of flakes){
+    if(!still){f.d+=.01;f.y+=f.s;f.x+=Math.sin(f.d)*.6;if(f.y>H+10){Object.assign(f,make(true))}}
+    const g=layers[f.l].x;g.globalAlpha=f.a;g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill();
+  }
+  if(!still)requestAnimationFrame(draw);
+};
+size();fill(Math.min(220,Math.round(W*H/6000)));
+addEventListener('resize',()=>{size();if(still)draw()});
+document.getElementById('more').addEventListener('click',()=>{if(flakes.length<900)fill(150);if(still)draw()});
+draw();
+}
+</script>
+</body>
+</html>
