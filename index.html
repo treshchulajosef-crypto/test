@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вітальна листівка</title>
+<meta name="claude:search" content="Зимова вітальна листівка з побажаннями та анімованими сніжинками, що падають на темно-зеленому нічному тлі. Має ілюстрацію засніжених ялинок і пагорбів та кнопку, що посилює снігопад. Схожа на новорічну чи різдвяну листівку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b3b3a;--deep:#062524;--snow:#f4fbff;--red:#e63946;--soft:#bfe3e0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#14605d 0%,var(--bg) 45%,var(--deep) 100%);color:var(--snow);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{z-index:0}#front{z-index:3}
+svg.land{position:fixed;left:0;bottom:0;width:100%;height:42vh;z-index:1}
+main{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding:24px 16px 30vh}
+.card{max-width:560px;text-align:center;animation:rise 1.4s ease-out both}
+.hi{margin:0;font-size:clamp(16px,2.4vw,19px);color:var(--soft)}
+h1{margin:.1em 0 .15em;font:400 clamp(44px,9vw,84px)/1.05 "Great Vibes",cursive;color:var(--snow);text-shadow:0 0 24px rgba(255,255,255,.35)}
+.wish{margin:0 auto 1.4em;max-width:30em}
+.wish b{color:#ff8a93}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:10px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(230,57,70,.4);transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="back"></canvas>
+<svg class="land" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 230 Q300 150 600 220 T1200 200 V400 H0Z" fill="#d9eef0"/>
+  <path d="M0 290 Q350 220 700 290 T1200 270 V400 H0Z" fill="#f4fbff"/>
+  <g fill="#0f4d3a">
+    <path d="M130 250 l-55 70 h30 l-40 50 h130 l-40 -50 h30z"/>
+    <path d="M220 270 l-40 52 h22 l-30 38 h96 l-30 -38 h22z"/>
+    <path d="M980 230 l-60 78 h33 l-44 55 h142 l-44 -55 h33z"/>
+    <path d="M1085 262 l-42 54 h24 l-32 40 h100 l-32 -40 h24z"/>
+  </g>
+  <g fill="#f4fbff">
+    <path d="M130 250 l-22 28 q22 8 44 0z"/><path d="M980 230 l-24 31 q24 8 48 0z"/>
+    <path d="M220 270 l-16 21 q16 6 32 0z"/><path d="M1085 262 l-17 22 q17 6 34 0z"/>
+  </g>
+  <circle cx="130" cy="246" r="6" fill="#ffd166"/><circle cx="980" cy="226" r="6" fill="#ffd166"/>
+</svg>
+<canvas id="front"></canvas>
+<main>
+  <div class="card">
+    <p class="hi">Сердечно вітаємо</p>
+    <h1>József Trescsula</h1>
+    <p class="wish">Нехай зима принесе тепло рідних сердець, а новий рік — <b>здоров'я</b>, <b>радість</b> і багато щасливих днів. Хай кожна сніжинка несе маленьке диво саме для тебе!</p>
+    <button id="more" type="button">Більше снігу ❄</button>
+  </div>
+</main>
+<script>
+{
+const layers=[document.getElementById('back'),document.getElementById('front')].map(c=>({c,x:c.getContext('2d')}));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,flakes=[];
+const make=(top)=>{const front=Math.random()<.3;return{l:front?1:0,x:Math.random()*W,y:top?-10:Math.random()*H,r:front?2.5+Math.random()*3.5:1+Math.random()*2.2,s:front?.9+Math.random()*1.2:.4+Math.random()*.7,d:Math.random()*6.28,a:.5+Math.random()*.5}};
+const size=()=>{W=innerWidth;H=innerHeight;const p=devicePixelRatio||1;for(const L of layers){L.c.width=W*p;L.c.height=H*p;L.x.setTransform(p,0,0,p,0,0)}};
+const fill=(n)=>{for(let i=0;i<n;i++)flakes.push(make(false))};
+const draw=()=>{
+  for(const L of layers)L.x.clearRect(0,0,W,H);
+  for(const f of flakes){
+    if(!still){f.d+=.01;f.y+=f.s;f.x+=Math.sin(f.d)*.6;if(f.y>H+10){Object.assign(f,make(true))}}
+    const g=layers[f.l].x;g.globalAlpha=f.a;g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill();
+  }
+  if(!still)requestAnimationFrame(draw);
+};
+size();fill(Math.min(220,Math.round(W*H/6000)));
+addEventListener('resize',()=>{size();if(still)draw()});
+document.getElementById('more').addEventListener('click',()=>{if(flakes.length<900)fill(150);if(still)draw()});
+draw();
+}
+</script>
+</body>
+</html>
