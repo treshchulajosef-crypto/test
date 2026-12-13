@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Німецькі слова: магазин</title>
-<meta name="claude:search" content="Картки для вивчення німецьких слів на тему магазину і покупок. На картці слово українською, після натискання картка перевертається і показує німецьке слово з артиклем der, die чи das, виділеним кольором. Кнопки «Знаю» і «Ще повторити», лічильник прогресу, світлий фон. Схоже на флеш-картки для вивчення мов.">
+<meta name="claude:search" content="Картки для вивчення німецьких слів на тему магазину і покупок. На картці слово українською, після натискання картка перевертається і показує німецьке слово з артиклем der, die чи das, виділеним кольором. Кнопка 🔊 вимовляє німецьке слово вголос. Кнопки «Знаю» і «Ще повторити», лічильник прогресу, світлий фон. Схоже на флеш-картки для вивчення мов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +22,10 @@ h1{margin:0;font-size:22px;font-weight:800;line-height:1.1}
 .scene{flex:1;min-height:260px;perspective:1200px}
 .card{position:relative;width:100%;height:100%;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
 .card.flip{transform:rotateY(180deg)}
+.card:focus-visible{outline:3px solid var(--der);outline-offset:4px;border-radius:28px}
+.say{width:72px;height:72px;margin-top:6px;border:0;border-radius:50%;background:#eef3ff;font-size:34px;cursor:pointer;box-shadow:0 4px 0 #cfdcf7;visibility:hidden;transition:visibility 0s .25s;touch-action:manipulation}
+.card.flip .say{visibility:visible}
+.say.on{background:#dbe6ff}
 .card.nt{transition:none}
 .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;border-radius:28px;background:#fff;box-shadow:0 2px 0 #f0dfbd,0 14px 34px rgba(120,80,0,.14);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
 .back{transform:rotateY(180deg)}
@@ -50,10 +54,10 @@ button:focus-visible{outline:3px solid var(--der);outline-offset:3px}
   <header><h1>Магазин і покупки</h1><span class="count" id="count">Залишилось: 30 з 30</span></header>
   <div class="bar"><i id="bar"></i></div>
   <div class="scene">
-    <button class="card" id="card" type="button" aria-label="Перевернути картку">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Перевернути картку">
       <div class="face front"><span class="lang">Українською</span><span class="word" id="ua"></span><span class="hint">Торкніться, щоб побачити німецькою</span></div>
-      <div class="face back"><span class="lang">Німецькою</span><span class="word" id="de"></span><span class="hint" id="ua2"></span></div>
-    </button>
+      <div class="face back"><span class="lang">Німецькою</span><span class="word" id="de"></span><span class="hint" id="ua2"></span><button class="say" id="say" type="button" aria-label="Послухати вимову">🔊</button></div>
+    </div>
   </div>
   <div class="legend"><span class="der">der</span><span class="die">die</span><span class="das">das</span></div>
   <div class="btns">
@@ -101,6 +105,17 @@ const show=()=>{
   $('de').append(a,document.createTextNode(de));
 };
 card.addEventListener('click',()=>card.classList.toggle('flip'));
+card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.classList.toggle('flip')}});
+const tts=window.speechSynthesis,say=$('say');
+if(!tts)say.hidden=true;
+const voice=()=>{const v=tts.getVoices().filter(x=>/^de/i.test(x.lang));return v.find(x=>/de-DE/i.test(x.lang))||v[0]};
+say.addEventListener('click',e=>{
+  e.stopPropagation();if(!tts||!q.length)return;
+  try{tts.cancel();const [,art,de]=W[q[0]],u=new SpeechSynthesisUtterance(art+' '+de);
+    u.lang='de-DE';u.rate=.85;const v=voice();if(v)u.voice=v;
+    u.onstart=()=>say.classList.add('on');u.onend=u.onerror=()=>say.classList.remove('on');
+    tts.speak(u)}catch(err){}
+});
 $('know').addEventListener('click',()=>{q.shift();save();show()});
 $('rep').addEventListener('click',()=>{const i=q.shift();q.splice(Math.min(q.length,3+Math.floor(Math.random()*3)),0,i);save();show()});
 $('again').addEventListener('click',()=>{q=fresh();save();show()});
