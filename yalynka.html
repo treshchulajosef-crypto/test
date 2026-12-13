@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Прикрась ялинку</title>
-<meta name="claude:search" content="Святкова вітальна листівка з ялинкою посеред затишної кімнати з вікном, за яким падає сніг, каміном з вогнем і подарунками. Ялинка спочатку без прикрас; кнопки додають зірку на верхівку і гірлянду вогників, кожен дотик дзвенить дзвіночком, ледь чутно грає мелодія Jingle Bells, а навколо ялинки по колу їде паровозик з вагончиками-подарунками. Де торкнешся, там з'являється іграшка — кулька, дзвіночок, зірочка, льодяник, вогник чи сніжинка. Схоже на інтерактивну новорічну листівку чи гру «прикрась ялинку».">
+<meta name="claude:search" content="Святкова вітальна листівка з ім'ям, яке можна змінити кнопкою з олівцем, і ялинкою посеред затишної кімнати з вікном, за яким падає сніг, каміном з вогнем і подарунками. Ялинка спочатку без прикрас; кнопки додають зірку на верхівку і гірлянду вогників, кожен дотик дзвенить дзвіночком, ледь чутно грає мелодія Jingle Bells, а навколо ялинки по колу їде паровозик з вагончиками-подарунками. Де торкнешся, там з'являється іграшка — кулька, дзвіночок, зірочка, льодяник, вогник чи сніжинка. Схоже на інтерактивну новорічну листівку чи гру «прикрась ялинку».">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +16,15 @@ svg#room{position:fixed;top:0;left:0;width:100%;height:calc(100% - 74px - env(sa
 header{position:fixed;top:0;left:0;right:0;z-index:2;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;text-shadow:0 2px 12px rgba(40,0,10,.6)}
 .hi{margin:0;font-size:16px;font-weight:700;opacity:.9}
 h1{margin:0;font:400 clamp(42px,8.5vw,64px)/1.05 "Great Vibes",cursive;color:var(--cream)}
+.nm{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+#name{overflow-wrap:anywhere}
+#edit{pointer-events:auto;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,243,220,.18);font-size:20px;cursor:pointer;text-shadow:none;touch-action:manipulation}
+#edit:focus-visible,#nameForm button:focus-visible,#nameIn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#nameForm{pointer-events:auto;display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px auto 0;max-width:420px;text-shadow:none}
+#nameForm.open{display:flex}
+#nameIn{flex:1 1 200px;min-height:46px;padding:8px 14px;border:2px solid var(--gold);border-radius:14px;background:#fff8ec;color:#4a1018;font:700 17px Nunito,sans-serif}
+#nameForm button{min-height:46px;padding:8px 16px;border:0;border-radius:14px;font:800 15px Nunito,sans-serif;cursor:pointer}
+#nameOk{background:var(--gold);color:#4a1018}#nameReset{background:rgba(255,243,220,.9);color:#5a1520}
 .hint{margin:4px 0 0;font-size:15px;color:var(--gold);font-weight:700}
 body{background:linear-gradient(to top,#8f5a32 0 120px,var(--wall) 120px)}
 nav{position:fixed;z-index:2;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
@@ -44,7 +53,12 @@ nav button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 <body>
 <header>
   <p class="hi">Сердечно вітаємо</p>
-  <h1>József Trescsula</h1>
+  <h1 class="nm"><span id="name">József Trescsula</span><button id="edit" type="button" aria-label="Змінити ім'я">✏️</button></h1>
+  <form id="nameForm" autocomplete="off">
+    <input id="nameIn" maxlength="40" aria-label="Ім'я на листівці" placeholder="Впишіть ім'я">
+    <button id="nameOk" type="submit">Готово</button>
+    <button id="nameReset" type="button">Як було</button>
+  </form>
   <p class="hint" id="hint">Торкніться ялинки — і на ній з'явиться іграшка</p>
 </header>
 <svg id="room" aria-label="Святкова кімната з ялинкою" preserveAspectRatio="xMidYMax meet" viewBox="0 0 1200 1000">
@@ -184,6 +198,15 @@ $('boughs').addEventListener('click',e=>{
   const q=p.matrixTransform(tree.getScreenCTM().inverse());if(q.y<62&&!st.star){setStar(true);ding(true);return}add(q.x,q.y);
 });
 tree.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const t=.15+Math.random()*.8,y=34+338*t,w=(14+t*124)*.8;add(150+(Math.random()*2-1)*w,y)}});
+/* editable name, remembered on this phone */
+const DEF='József Trescsula',NK='yalynka-name-v1',nameEl=$('name'),form=$('nameForm'),inp=$('nameIn');
+const setName=v=>{v=(v||'').trim().slice(0,40)||DEF;nameEl.textContent=v;try{v===DEF?localStorage.removeItem(NK):localStorage.setItem(NK,v)}catch(e){}};
+try{const v=localStorage.getItem(NK);if(v)nameEl.textContent=v.slice(0,40)}catch(e){}
+$('edit').addEventListener('click',()=>{const o=form.classList.toggle('open');if(o){inp.value=nameEl.textContent;inp.focus();inp.select()}});
+form.addEventListener('submit',e=>{e.preventDefault();setName(inp.value);form.classList.remove('open');inp.blur()});
+$('nameReset').addEventListener('click',()=>{setName(DEF);form.classList.remove('open')});
+inp.addEventListener('keydown',e=>{if(e.key==='Escape')form.classList.remove('open')});
+
 /* settings: star, garland lights, sound */
 const SK='yalynka-set-v1';let st={star:false,lights:false,sound:true};
 try{const v=JSON.parse(localStorage.getItem(SK));if(v&&typeof v==='object')st={...st,star:!!v.star,lights:!!v.lights,sound:v.sound!==false}}catch(e){}
