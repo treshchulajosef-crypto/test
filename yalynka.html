@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Прикрась ялинку</title>
-<meta name="claude:search" content="Святкова вітальна листівка з ялинкою посеред затишної кімнати з вікном, за яким падає сніг, каміном з вогнем і подарунками. Ялинка спочатку без прикрас; кнопки додають зірку на верхівку і гірлянду вогників, кожен дотик дзвенить дзвіночком. Де торкнешся, там з'являється іграшка — кулька, дзвіночок, зірочка, льодяник, вогник чи сніжинка. Схоже на інтерактивну новорічну листівку чи гру «прикрась ялинку».">
+<meta name="claude:search" content="Святкова вітальна листівка з ім'ям, яке можна змінити кнопкою з олівцем, і ялинкою посеред затишної кімнати з вікном, за яким падає сніг, каміном з вогнем і подарунками. Ялинка спочатку без прикрас; кнопки додають зірку на верхівку і гірлянду вогників, кожен дотик дзвенить дзвіночком, ледь чутно грає мелодія Jingle Bells, а навколо ялинки по колу їде паровозик з вагончиками-подарунками. Де торкнешся, там з'являється іграшка — кулька, дзвіночок, зірочка, льодяник, вогник чи сніжинка. Паровозик чучухає, якщо на нього натиснути, а вогонь у каміні спалахує від дотику. Схоже на інтерактивну новорічну листівку чи гру «прикрась ялинку».">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +16,15 @@ svg#room{position:fixed;top:0;left:0;width:100%;height:calc(100% - 74px - env(sa
 header{position:fixed;top:0;left:0;right:0;z-index:2;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;text-shadow:0 2px 12px rgba(40,0,10,.6)}
 .hi{margin:0;font-size:16px;font-weight:700;opacity:.9}
 h1{margin:0;font:400 clamp(42px,8.5vw,64px)/1.05 "Great Vibes",cursive;color:var(--cream)}
+.nm{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+#name{overflow-wrap:anywhere}
+#edit{pointer-events:auto;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,243,220,.18);font-size:20px;cursor:pointer;text-shadow:none;touch-action:manipulation}
+#edit:focus-visible,#nameForm button:focus-visible,#nameIn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#nameForm{pointer-events:auto;display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px auto 0;max-width:420px;text-shadow:none}
+#nameForm.open{display:flex}
+#nameIn{flex:1 1 200px;min-height:46px;padding:8px 14px;border:2px solid var(--gold);border-radius:14px;background:#fff8ec;color:#4a1018;font:700 17px Nunito,sans-serif}
+#nameForm button{min-height:46px;padding:8px 16px;border:0;border-radius:14px;font:800 15px Nunito,sans-serif;cursor:pointer}
+#nameOk{background:var(--gold);color:#4a1018}#nameReset{background:rgba(255,243,220,.9);color:#5a1520}
 .hint{margin:4px 0 0;font-size:15px;color:var(--gold);font-weight:700}
 body{background:linear-gradient(to top,#8f5a32 0 120px,var(--wall) 120px)}
 nav{position:fixed;z-index:2;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
@@ -33,6 +42,12 @@ nav button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 .sw{transform-box:fill-box;transform-origin:50% 0;animation:sway var(--d,3s) ease-in-out infinite alternate}
 .glow{animation:tw 1.8s ease-in-out infinite alternate}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s ease-in-out infinite alternate}
+#fire{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s ease-out}
+#fire.flare{transform:scale(1.3,1.5);transition:transform .15s ease-out}
+#warmGlow{transform-box:fill-box;transform-origin:50% 60%;transition:transform .8s,opacity .8s;opacity:.8}
+#warmGlow.flare{transform:scale(1.35);opacity:1;transition-duration:.15s}
+#fireHit,.car{cursor:pointer}
+#fireHit{outline:none}#fireHit:focus-visible{outline:3px solid var(--gold)}
 .flame.b{animation-duration:.7s;animation-delay:-.3s}
 @keyframes pop{from{transform:scale(0)}}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
@@ -44,7 +59,12 @@ nav button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 <body>
 <header>
   <p class="hi">Сердечно вітаємо</p>
-  <h1>József Trescsula</h1>
+  <h1 class="nm"><span id="name">József Trescsula</span><button id="edit" type="button" aria-label="Змінити ім'я">✏️</button></h1>
+  <form id="nameForm" autocomplete="off">
+    <input id="nameIn" maxlength="40" aria-label="Ім'я на листівці" placeholder="Впишіть ім'я">
+    <button id="nameOk" type="submit">Готово</button>
+    <button id="nameReset" type="button">Як було</button>
+  </form>
   <p class="hint" id="hint">Торкніться ялинки — і на ній з'явиться іграшка</p>
 </header>
 <svg id="room" aria-label="Святкова кімната з ялинкою" preserveAspectRatio="xMidYMax meet" viewBox="0 0 1200 1000">
@@ -83,13 +103,17 @@ nav button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
   </g>
   <!-- fireplace -->
   <g>
-    <ellipse cx="890" cy="690" rx="170" ry="90" fill="url(#warm)"/>
+    <ellipse id="warmGlow" cx="890" cy="690" rx="170" ry="90" fill="url(#warm)"/>
     <rect x="800" y="492" width="180" height="234" fill="#c6b19b"/>
     <g fill="#b39b83"><rect x="806" y="500" width="50" height="22"/><rect x="862" y="500" width="54" height="22"/><rect x="922" y="500" width="52" height="22"/><rect x="806" y="528" width="28" height="22"/><rect x="946" y="528" width="28" height="22"/><rect x="806" y="556" width="28" height="22"/><rect x="946" y="556" width="28" height="22"/></g>
     <path d="M840 726 V600 Q890 560 940 600 V726Z" fill="#2a120c"/>
     <ellipse cx="890" cy="722" rx="46" ry="10" fill="#5a2e14"/>
+    <g id="fire"><g>
     <path class="flame" d="M890 720 C858 712 860 670 878 650 C876 672 892 674 890 640 C912 660 924 700 890 720Z" fill="#ff8a1f"/>
     <path class="flame b" d="M890 720 C872 712 874 690 884 676 C886 692 896 690 896 668 C910 690 908 712 890 720Z" fill="#ffd24a"/>
+    </g></g>
+    <g id="sparks"></g>
+    <path id="fireHit" d="M840 726 V600 Q890 560 940 600 V726Z" fill="transparent" role="button" tabindex="0" aria-label="Полум'я в каміні: натисніть, щоб спалахнуло"/>
     <rect x="784" y="472" width="212" height="22" rx="4" fill="#6b3f22"/>
     <g><path d="M826 494 h22 v40 q0 12 12 14 h10 q8 4 0 14 h-26 q-18 0 -18 -18z" fill="#c8202f"/><rect x="824" y="494" width="26" height="10" fill="#fff3dc"/></g>
     <g><path d="M934 494 h22 v40 q0 12 12 14 h10 q8 4 0 14 h-26 q-18 0 -18 -18z" fill="#1d6b42"/><rect x="932" y="494" width="26" height="10" fill="#fff3dc"/></g>
@@ -99,6 +123,11 @@ nav button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
   <!-- rug -->
   <ellipse cx="600" cy="880" rx="330" ry="66" fill="#c9962b"/>
   <ellipse cx="600" cy="880" rx="290" ry="52" fill="none" stroke="#7d1e2c" stroke-width="6" stroke-dasharray="14 10"/>
+  <!-- railway around the tree -->
+  <ellipse cx="600" cy="876" rx="262" ry="50" fill="none" stroke="#5a3a22" stroke-width="10" stroke-dasharray="4 11"/>
+  <ellipse cx="600" cy="876" rx="256" ry="46" fill="none" stroke="#9aa0aa" stroke-width="2.5"/>
+  <ellipse cx="600" cy="876" rx="268" ry="54" fill="none" stroke="#9aa0aa" stroke-width="2.5"/>
+  <g id="trainBack"></g>
   <!-- tree -->
   <g id="tree" transform="translate(375 239) scale(1.5)" tabindex="0" role="button" aria-label="Ялинка: натисніть, щоб додати іграшку">
     <path d="M141 330 L138 408 Q150 413 162 408 L159 330Z" fill="#4a2c17"/>
@@ -112,6 +141,7 @@ nav button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
   <g><rect x="410" y="822" width="92" height="72" rx="4" fill="#c8202f"/><rect x="450" y="822" width="12" height="72" fill="#ffd24a"/><rect x="410" y="850" width="92" height="12" fill="#ffd24a"/><path d="M456 822 q-26 -24 -30 -4 q6 10 30 4 q26 -24 30 -4 q-6 10 -30 4" fill="#ffd24a"/></g>
   <g><rect x="690" y="842" width="86" height="56" rx="4" fill="#2b5fb3"/><rect x="726" y="842" width="12" height="56" fill="#e8eef8"/><path d="M732 842 q-22 -20 -26 -2 q6 8 26 2 q22 -20 26 -2 q-6 8 -26 2" fill="#e8eef8"/></g>
   <g><rect x="500" y="866" width="56" height="40" rx="3" fill="#1d6b42"/><rect x="522" y="866" width="10" height="40" fill="#fff3dc"/></g>
+  <g id="trainFront"></g>
 </svg>
 <nav>
   <button id="bStar" type="button" aria-pressed="false">⭐ Зірка</button>
@@ -178,6 +208,15 @@ $('boughs').addEventListener('click',e=>{
   const q=p.matrixTransform(tree.getScreenCTM().inverse());if(q.y<62&&!st.star){setStar(true);ding(true);return}add(q.x,q.y);
 });
 tree.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const t=.15+Math.random()*.8,y=34+338*t,w=(14+t*124)*.8;add(150+(Math.random()*2-1)*w,y)}});
+/* editable name, remembered on this phone */
+const DEF='József Trescsula',NK='yalynka-name-v1',nameEl=$('name'),form=$('nameForm'),inp=$('nameIn');
+const setName=v=>{v=(v||'').trim().slice(0,40)||DEF;nameEl.textContent=v;try{v===DEF?localStorage.removeItem(NK):localStorage.setItem(NK,v)}catch(e){}};
+try{const v=localStorage.getItem(NK);if(v)nameEl.textContent=v.slice(0,40)}catch(e){}
+$('edit').addEventListener('click',()=>{const o=form.classList.toggle('open');if(o){inp.value=nameEl.textContent;inp.focus();inp.select()}});
+form.addEventListener('submit',e=>{e.preventDefault();setName(inp.value);form.classList.remove('open');inp.blur()});
+$('nameReset').addEventListener('click',()=>{setName(DEF);form.classList.remove('open')});
+inp.addEventListener('keydown',e=>{if(e.key==='Escape')form.classList.remove('open')});
+
 /* settings: star, garland lights, sound */
 const SK='yalynka-set-v1';let st={star:false,lights:false,sound:true};
 try{const v=JSON.parse(localStorage.getItem(SK));if(v&&typeof v==='object')st={...st,star:!!v.star,lights:!!v.lights,sound:v.sound!==false}}catch(e){}
@@ -206,7 +245,89 @@ function ding(big){
 }
 $('bStar').addEventListener('click',()=>{setStar(!st.star);if(st.star)ding(true)});
 $('bLights').addEventListener('click',()=>{setLights(!st.lights);if(st.lights)ding()});
-$('bSound').addEventListener('click',()=>{setSound(!st.sound);if(st.sound)ding()});
+$('bSound').addEventListener('click',()=>{setSound(!st.sound);if(st.sound){ding();startMusic()}else stopMusic()});
+
+/* very quiet Jingle Bells (public-domain melody), starts after the first touch */
+const C=523.25,D=587.33,E=659.25,F=698.46,G=783.99;
+const L1=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]];
+const MEL=[...L1,[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2],
+  ...L1,[F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,.5],[E,.5],[G,1],[G,1],[F,1],[D,1],[C,4]];
+const BASS=[130.81,130.81,130.81,130.81,174.61,130.81,146.83,196,130.81,130.81,130.81,130.81,174.61,130.81,196,130.81];
+const EV=[];{let b=0;for(const [f,d] of MEL){EV.push([b,f,d,0]);b+=d}BASS.forEach((f,i)=>{EV.push([i*4,f/2,2,1],[i*4+2,f*.75,2,1])});EV.sort((a,b)=>a[0]-b[0])}
+const BEAT=.42,LOOP=66;let mg=null,mt=null,t0=0,ei=0,lap=0;
+const note=(f,at,d,bass)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=bass?'sine':'triangle';o.frequency.value=f;
+  const len=Math.min(d*BEAT*.95,bass?.9:.7);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(bass?.5:.8,at+.015);g.gain.exponentialRampToValueAtTime(.0001,at+len);
+  o.connect(g).connect(mg);o.start(at);o.stop(at+len+.05)};
+const tick=()=>{if(!mg)return;const until=ac.currentTime+.8;
+  while(true){const e=EV[ei],at=t0+(lap*LOOP+e[0])*BEAT;if(at>until)break;if(at>ac.currentTime-.05)note(e[1],at,e[2],e[3]);ei++;if(ei>=EV.length){ei=0;lap++}}};
+function startMusic(){
+  if(!st.sound||mg)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    mg=ac.createGain();mg.gain.value=.045;mg.connect(ac.destination);t0=ac.currentTime+.2;ei=0;lap=0;tick();mt=setInterval(tick,150)}catch(e){}
+}
+function stopMusic(){if(!mg)return;clearInterval(mt);const g=mg;mg=null;try{g.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>g.disconnect(),400)}catch(e){}}
+for(const ev of ['click','touchend'])addEventListener(ev,()=>startMusic(),{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(st.sound)ac.resume()});
+
+/* little train going round the tree */
+const TB=$('trainBack'),TF=$('trainFront'),cx=600,cy=876,rx=262,ry=50;
+const wheel=(x,r)=>`<circle cx="${x}" cy="${-r}" r="${r}" fill="#222"/><circle cx="${x}" cy="${-r}" r="${r*.35}" fill="#c9962b"/>`;
+const LOCO=`<rect x="-28" y="-14" width="50" height="5" fill="#3a1a12"/><rect x="-27" y="-40" width="21" height="27" fill="#c8202f"/><rect x="-30" y="-44" width="27" height="5" rx="1" fill="#3a1a12"/><rect x="-22" y="-35" width="11" height="9" rx="1" fill="#ffe9a8"/><rect x="-7" y="-30" width="27" height="18" rx="9" fill="#1d6b42"/><rect x="3" y="-30" width="3" height="18" fill="#ffd24a"/><rect x="11" y="-41" width="7" height="12" fill="#2a2a2a"/><rect x="9" y="-44" width="11" height="4" rx="1" fill="#2a2a2a"/><circle cx="21" cy="-22" r="3" fill="#ffd24a"/><path d="M19 -9 L29 -1 H19Z" fill="#666"/>${wheel(-17,7)}${wheel(1,7)}${wheel(15,5)}`;
+const WAG=(c,c2)=>`<path d="M-18 -10 H-24" stroke="#3a1a12" stroke-width="2"/><rect x="-18" y="-24" width="36" height="15" rx="2" fill="${c}"/><rect x="-18" y="-24" width="36" height="3" fill="#ffd24a"/><rect x="-9" y="-36" width="18" height="12" fill="${c2}"/><rect x="-1.5" y="-36" width="3" height="12" fill="#fff3dc"/><path d="M0 -36 q-7 -7 -8 -1 q2 2 8 1 q7 -7 8 -1 q-2 2 -8 1" fill="#fff3dc"/>${wheel(-10,6)}${wheel(10,6)}`;
+const cars=[LOCO,WAG('#2b6fd6','#d3263f'),WAG('#ffc94a','#1d6b42'),WAG('#9b4dca','#ff6fa8')].map(h=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','car');g.innerHTML='<rect x="-34" y="-54" width="66" height="62" fill="transparent"/>'+h;TF.append(g);return g});
+/* equal spacing along the oval: table of arc length -> angle */
+const N=720,arc=[0];for(let i=1;i<=N;i++){const a=i/N*2*Math.PI,b=(i-1)/N*2*Math.PI;arc.push(arc[i-1]+Math.hypot(rx*(Math.cos(a)-Math.cos(b)),ry*(Math.sin(a)-Math.sin(b))))}
+const TOT=arc[N];const ang=s=>{s=((s%TOT)+TOT)%TOT;let lo=0,hi=N;while(hi-lo>1){const m=(lo+hi)>>1;if(arc[m]<s)lo=m;else hi=m}return lo/N*2*Math.PI};
+const puffs=[];let dist=0,last=performance.now(),nextPuff=0,chooUntil=0;
+const place=()=>{
+  cars.forEach((g,i)=>{const a=ang(dist-i*58),sn=Math.sin(a),x=cx+rx*Math.cos(a),y=cy+ry*sn,dir=sn>0?-1:1,k=.88+.14*(sn+1)/2;
+    g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(dir*k).toFixed(3)} ${k.toFixed(3)})`);
+    const L=sn<0?TB:TF;if(g.parentNode!==L)L.append(g);
+    if(i===0)g.dataset.p=`${(x+dir*14*k).toFixed(1)},${(y-44*k).toFixed(1)},${sn<0?'b':'f'}`});
+};
+const run=now=>{
+  const dt=Math.min(.05,(now-last)/1000),hot=now<chooUntil;last=now;dist+=(hot?135:80)*dt;place();
+  if(now>nextPuff){nextPuff=now+(hot?140:380);puff(hot)}
+  for(let i=puffs.length-1;i>=0;i--){const q=puffs[i];q.a+=dt;q.y-=22*dt;q.x+=6*dt;q.c.setAttribute('cx',q.x.toFixed(1));q.c.setAttribute('cy',q.y.toFixed(1));q.c.setAttribute('r',((q.big?6:4)+q.a*(q.big?16:9)).toFixed(1));q.c.setAttribute('opacity',Math.max(0,.75-q.a*.6).toFixed(2));if(q.a>1.25){q.c.remove();puffs.splice(i,1)}}
+  requestAnimationFrame(run);
+};
+const puff=big=>{const [x,y,l]=cars[0].dataset.p.split(','),c=document.createElementNS(NS,'circle');c.setAttribute('fill','#f4f1ec');(l==='b'?TB:TF).append(c);puffs.push({c,x:+x,y:+y,a:0,big})};
+if(still){dist=TOT*.62;place()}else requestAnimationFrame(run);
+
+/* sounds made in the browser: choo-choo and fire whoosh */
+const AC=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+let noiseBuf=null;
+const noise=(at,len,f0,f1,vol,type)=>{
+  if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const src=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();src.buffer=noiseBuf;src.loop=true;
+  fl.type=type||'bandpass';fl.frequency.setValueAtTime(f0,at);fl.frequency.exponentialRampToValueAtTime(f1,at+len);fl.Q.value=.8;
+  g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+len);
+  src.connect(fl).connect(g).connect(ac.destination);src.start(at);src.stop(at+len+.05)};
+const whistle=(at,len)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.12,at+.05);g.gain.setValueAtTime(.12,at+len-.08);g.gain.exponentialRampToValueAtTime(.0001,at+len);g.connect(ac.destination);
+  for(const f of [587,740,880]){const o=ac.createOscillator();o.type='triangle';o.frequency.setValueAtTime(f*.96,at);o.frequency.linearRampToValueAtTime(f,at+.08);o.connect(g);o.start(at);o.stop(at+len+.05)}
+  noise(at,len,2500,2500,.03)};
+const chooChoo=()=>{chooUntil=performance.now()+2200;for(let i=0;i<4;i++)puff(true);
+  if(!st.sound)return;try{AC();const t=ac.currentTime+.02;
+    for(let i=0;i<4;i++)noise(t+i*.17,.14,1200,300,.35);
+    whistle(t+.75,.38);whistle(t+1.2,.6)}catch(e){}};
+for(const L of [TB,TF])L.addEventListener('click',e=>{if(e.target.closest('.car')){e.stopPropagation();chooChoo();startMusic()}});
+
+const fire=$('fire'),glow=$('warmGlow'),sparks=$('sparks');let flareT=0;
+const spk=[];let spkRun=false,spkLast=0;
+const spkStep=now=>{const dt=Math.min(.05,(now-spkLast)/1000);spkLast=now;
+  for(let i=spk.length-1;i>=0;i--){const q=spk[i];q.a+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=40*dt;q.c.setAttribute('cx',q.x.toFixed(1));q.c.setAttribute('cy',q.y.toFixed(1));q.c.setAttribute('opacity',Math.max(0,1-q.a/1.1).toFixed(2));if(q.a>1.1){q.c.remove();spk.splice(i,1)}}
+  if(spk.length)requestAnimationFrame(spkStep);else spkRun=false};
+const flare=()=>{
+  fire.classList.add('flare');glow.classList.add('flare');clearTimeout(flareT);
+  flareT=setTimeout(()=>{fire.classList.remove('flare');glow.classList.remove('flare')},700);
+  if(!still)for(let i=0;i<14;i++){const c=document.createElementNS(NS,'circle'),sp={c,x:870+Math.random()*40,y:700,vx:(Math.random()-.5)*40,vy:-60-Math.random()*90,a:0};
+    c.setAttribute('r',(1+Math.random()*1.8).toFixed(1));c.setAttribute('fill',Math.random()<.5?'#ffd24a':'#ff8a1f');sparks.append(c);spk.push(sp)}
+  if(!spkRun&&spk.length){spkRun=true;spkLast=performance.now();requestAnimationFrame(spkStep)}
+  if(st.sound)try{AC();const t=ac.currentTime+.01;noise(t,.9,300,1800,.3);for(let i=0;i<6;i++)noise(t+.1+Math.random()*.7,.03,3000,3000,.25,'highpass')}catch(e){}
+};
+const fh=$('fireHit');
+fh.addEventListener('click',e=>{e.stopPropagation();flare();startMusic()});
+fh.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flare()}});
 $('clear').addEventListener('click',()=>{orns.innerHTML='';saved=[];store();$('hint').textContent='Торкніться ялинки — і на ній з’явиться іграшка'});
 
 /* snow outside the window */
