@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Прикрась ялинку</title>
+<meta name="claude:search" content="Святкова вітальна листівка з ялинкою посеред затишної кімнати з вікном, за яким падає сніг, каміном з вогнем і подарунками. Ялинка спочатку без прикрас: де торкнешся, там з'являється іграшка — кулька, дзвіночок, зірочка, льодяник, вогник чи сніжинка. Схоже на інтерактивну новорічну листівку чи гру «прикрась ялинку».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wall:#7d1e2c;--cream:#fff3dc;--gold:#ffc94a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--cream);font:16px/1.45 Nunito,system-ui,-apple-system,sans-serif;overflow:hidden}
+svg#room{position:fixed;inset:0;width:100%;height:100%;overflow:visible;display:block}
+header{position:fixed;top:0;left:0;right:0;z-index:2;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;text-shadow:0 2px 12px rgba(40,0,10,.6)}
+.hi{margin:0;font-size:16px;font-weight:700;opacity:.9}
+h1{margin:0;font:400 clamp(42px,8.5vw,64px)/1.05 "Great Vibes",cursive;color:var(--cream)}
+.hint{margin:4px 0 0;font-size:15px;color:var(--gold);font-weight:700}
+#clear{position:fixed;z-index:2;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:rgba(255,243,220,.92);color:#5a1520;font:800 15px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);touch-action:manipulation}
+#clear:focus-visible,#tree:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#tree{cursor:pointer;outline:none}
+#boughs{touch-action:manipulation}
+.orn{transform-box:fill-box;transform-origin:50% 0;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.sw{transform-box:fill-box;transform-origin:50% 0;animation:sway var(--d,3s) ease-in-out infinite alternate}
+.glow{animation:tw 1.8s ease-in-out infinite alternate}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s ease-in-out infinite alternate}
+.flame.b{animation-duration:.7s;animation-delay:-.3s}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes tw{to{opacity:.45}}
+@keyframes fl{to{transform:scale(.88,1.12) skewX(3deg)}}
+@media(prefers-reduced-motion:reduce){.orn,.sw,.glow,.flame{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <p class="hi">Сердечно вітаємо</p>
+  <h1>József Trescsula</h1>
+  <p class="hint" id="hint">Торкніться ялинки — і на ній з'явиться іграшка</p>
+</header>
+<svg id="room" aria-label="Святкова кімната з ялинкою" preserveAspectRatio="xMidYMax meet" viewBox="0 0 1200 1000">
+  <defs>
+    <pattern id="stripes" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#7d1e2c"/><rect width="26" height="64" fill="#86232f"/><circle cx="45" cy="32" r="3" fill="#9a3340"/></pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2350"/><stop offset="1" stop-color="#2d5ea8"/></linearGradient>
+    <linearGradient id="nd" x1="0" x2="1"><stop offset="0" stop-color="#2f7a4c"/><stop offset=".55" stop-color="#1b5535"/><stop offset="1" stop-color="#0e3522"/></linearGradient>
+    <radialGradient id="warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lg"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#ffd166"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="win"><rect x="238" y="258" width="164" height="254"/></clipPath>
+  </defs>
+  <!-- wall and floor -->
+  <rect x="-1200" y="-1000" width="3600" height="1725" fill="url(#stripes)"/>
+  <rect x="-1200" y="702" width="3600" height="24" fill="#4e121b"/>
+  <rect x="-1200" y="726" width="3600" height="900" fill="#8f5a32"/>
+  <g stroke="#7a4a27" stroke-width="3">
+    <path d="M-1200 770 H2400 M-1200 825 H2400 M-1200 888 H2400 M-1200 960 H2400"/>
+    <path d="M100 726 v44 M520 726 v44 M930 726 v44 M300 770 v55 M760 770 v55 M1120 770 v55 M80 825 v63 M480 825 v63 M880 825 v63 M260 888 v72 M700 888 v72 M1060 888 v72"/>
+  </g>
+  <!-- window -->
+  <g>
+    <rect x="226" y="246" width="188" height="278" rx="6" fill="#f3ead8"/>
+    <rect x="238" y="258" width="164" height="254" fill="url(#sky)"/>
+    <g clip-path="url(#win)">
+      <circle cx="360" cy="300" r="18" fill="#fff8dc"/>
+      <path d="M230 470 Q300 440 360 465 T410 455 V520 H230Z" fill="#e8f2ff"/>
+      <path d="M262 470 l-14 26 h28z M380 462 l-12 24 h24z" fill="#1d4a3a"/>
+      <g id="wsnow" fill="#fff"></g>
+    </g>
+    <path d="M320 258 V512 M238 385 H402" stroke="#f3ead8" stroke-width="8"/>
+    <rect x="216" y="520" width="208" height="14" rx="3" fill="#e6dbc4"/>
+    <rect x="196" y="228" width="248" height="8" rx="4" fill="#c9962b"/>
+    <path d="M200 234 Q236 380 214 560 L244 560 Q262 380 246 234Z" fill="#c9962b"/>
+    <path d="M440 234 Q404 380 426 560 L396 560 Q378 380 394 234Z" fill="#c9962b"/>
+  </g>
+  <!-- fireplace -->
+  <g>
+    <ellipse cx="890" cy="690" rx="170" ry="90" fill="url(#warm)"/>
+    <rect x="800" y="492" width="180" height="234" fill="#c6b19b"/>
+    <g fill="#b39b83"><rect x="806" y="500" width="50" height="22"/><rect x="862" y="500" width="54" height="22"/><rect x="922" y="500" width="52" height="22"/><rect x="806" y="528" width="28" height="22"/><rect x="946" y="528" width="28" height="22"/><rect x="806" y="556" width="28" height="22"/><rect x="946" y="556" width="28" height="22"/></g>
+    <path d="M840 726 V600 Q890 560 940 600 V726Z" fill="#2a120c"/>
+    <ellipse cx="890" cy="722" rx="46" ry="10" fill="#5a2e14"/>
+    <path class="flame" d="M890 720 C858 712 860 670 878 650 C876 672 892 674 890 640 C912 660 924 700 890 720Z" fill="#ff8a1f"/>
+    <path class="flame b" d="M890 720 C872 712 874 690 884 676 C886 692 896 690 896 668 C910 690 908 712 890 720Z" fill="#ffd24a"/>
+    <rect x="784" y="472" width="212" height="22" rx="4" fill="#6b3f22"/>
+    <g><path d="M826 494 h22 v40 q0 12 12 14 h10 q8 4 0 14 h-26 q-18 0 -18 -18z" fill="#c8202f"/><rect x="824" y="494" width="26" height="10" fill="#fff3dc"/></g>
+    <g><path d="M934 494 h22 v40 q0 12 12 14 h10 q8 4 0 14 h-26 q-18 0 -18 -18z" fill="#1d6b42"/><rect x="932" y="494" width="26" height="10" fill="#fff3dc"/></g>
+    <circle cx="830" cy="462" r="9" fill="#ffd24a" class="glow"/><rect x="826" y="462" width="8" height="12" fill="#fff3dc"/>
+    <circle cx="950" cy="462" r="9" fill="#ffd24a" class="glow"/><rect x="946" y="462" width="8" height="12" fill="#fff3dc"/>
+  </g>
+  <!-- rug -->
+  <ellipse cx="600" cy="880" rx="330" ry="66" fill="#c9962b"/>
+  <ellipse cx="600" cy="880" rx="290" ry="52" fill="none" stroke="#7d1e2c" stroke-width="6" stroke-dasharray="14 10"/>
+  <!-- tree -->
+  <g id="tree" transform="translate(375 239) scale(1.5)" tabindex="0" role="button" aria-label="Ялинка: натисніть, щоб додати іграшку">
+    <path d="M141 330 L138 408 Q150 413 162 408 L159 330Z" fill="#4a2c17"/>
+    <g id="boughs"></g>
+    <g id="orns"></g>
+  </g>
+  <!-- stand and gifts -->
+  <path d="M556 826 H644 L634 884 H566Z" fill="#b3202d"/><rect x="552" y="820" width="96" height="12" rx="3" fill="#c9962b"/><rect x="560" y="852" width="80" height="6" fill="#c9962b"/>
+  <g><rect x="410" y="822" width="92" height="72" rx="4" fill="#c8202f"/><rect x="450" y="822" width="12" height="72" fill="#ffd24a"/><rect x="410" y="850" width="92" height="12" fill="#ffd24a"/><path d="M456 822 q-26 -24 -30 -4 q6 10 30 4 q26 -24 30 -4 q-6 10 -30 4" fill="#ffd24a"/></g>
+  <g><rect x="690" y="842" width="86" height="56" rx="4" fill="#2b5fb3"/><rect x="726" y="842" width="12" height="56" fill="#e8eef8"/><path d="M732 842 q-22 -20 -26 -2 q6 8 26 2 q22 -20 26 -2 q-6 8 -26 2" fill="#e8eef8"/></g>
+  <g><rect x="500" y="866" width="56" height="40" rx="3" fill="#1d6b42"/><rect x="522" y="866" width="10" height="40" fill="#fff3dc"/></g>
+</svg>
+<button id="clear" type="button">Зняти іграшки</button>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const room=$('room'),tree=$('tree'),orns=$('orns'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* room framing: keep the tree big on phones and show more of the room on wide screens */
+const frame=()=>{const w=Math.max(660,Math.min(1300,1000*innerWidth/innerHeight));room.setAttribute('viewBox',`${600-w/2} 0 ${w} 1000`)};
+frame();addEventListener('resize',frame);
+
+/* natural spruce, same drawing as the first card */
+let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const spruce=(n)=>{
+  const top=34,H=338;let bough='',snow='';
+  for(let k=0;k<n;k++){
+    const yb=top+H*(k+1)/n,yt=k?yb-H/n*1.9:top,w=14+(yb-top)/H*124,pts=[[150,yt]];
+    const side=(dir)=>{const a=[];for(let i=1;i<=7;i++){const t=i/7,y=yt+(yb-yt)*t,x=150+dir*w*Math.pow(t,1.1);a.push([x+dir*(r()*4),y-3-r()*5],[x-dir*(2+r()*5),y+r()*3])}return a};
+    const R=side(1),L=side(-1).reverse();
+    const tipR=[150+w+3+r()*4,yb+4+r()*5],tipL=[150-w-3-r()*4,yb+4+r()*5];
+    const bottom=[],s=Math.max(3,Math.round(w/9));
+    for(let j=1;j<s;j++){const x=150+w-2*w*j/s;bottom.push([x+4,yb-4-r()*6],[x,yb+3+r()*8]);if(r()<.3)snow+=`<ellipse cx="${(x+3).toFixed(1)}" cy="${(yb-6-r()*4).toFixed(1)}" rx="${(3+r()*3).toFixed(1)}" ry="1.4" fill="#eef6ff" opacity=".55"/>`}
+    const all=[...pts,...R,tipR,...bottom,tipL,...L].map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+    bough+=`<path d="M${all}Z" fill="#0b2c1c" transform="translate(0 4)"/><path d="M${all}Z" fill="url(#nd)"/>`;
+  }
+  return bough+snow;
+};
+$('boughs').innerHTML=spruce(10);
+
+/* ornaments, drawn hanging from the point that was touched (0,0) */
+const cols=['#d3263f','#ffc94a','#2b6fd6','#c0c7d4','#9b4dca','#ff6fa8','#1fa37a'];
+const T={
+  ball:c=>`<path d="M0 0 V5" stroke="#c9962b" stroke-width="1"/><rect x="-2.6" y="4" width="5.2" height="3.4" rx=".8" fill="#d8b34a"/><circle cy="15" r="8.5" fill="${c}"/><circle cy="15" r="8.5" fill="url(#shine)"/>`,
+  bell:()=>`<path d="M0 0 V4" stroke="#c9962b" stroke-width="1"/><path d="M0 4 C-7 4 -7 12 -8 18 L-10 21 H10 L8 18 C7 12 7 4 0 4Z" fill="#ffc94a"/><circle cy="22.5" r="2.4" fill="#c98a12"/><path d="M-5 9 q2 -3 4 -3" stroke="#fff6cf" stroke-width="1.3" fill="none"/>`,
+  star:()=>`<path d="M0 0 V3" stroke="#c9962b" stroke-width="1"/><path d="M0 3 l3.2 7 7.6 .8 -5.7 5.1 1.6 7.5 -6.7 -3.9 -6.7 3.9 1.6 -7.5 -5.7 -5.1 7.6 -.8z" fill="#ffd24a" stroke="#c98a12" stroke-width=".8"/>`,
+  cane:()=>`<path d="M-4 24 V8 a5 5 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M-4 24 V8 a5 5 0 0 1 10 0" fill="none" stroke="#d3263f" stroke-width="4" stroke-dasharray="3 3" stroke-linecap="butt"/>`,
+  heart:()=>`<path d="M0 0 V5" stroke="#c9962b" stroke-width="1"/><path d="M0 22 C-12 14 -11 4 -5 4.5 C-2 5 0 8 0 8 C0 8 2 5 5 4.5 C11 4 12 14 0 22Z" fill="#d3263f"/><path d="M-6 9 q1 -2 3 -2" stroke="#ffb3bf" stroke-width="1.4" fill="none"/>`,
+  light:c=>`<circle cy="8" r="13" fill="url(#lg)" class="glow"/><path d="M-3 0 h6 v4 h-6z" fill="#7a7f8a"/><ellipse cy="9" rx="4.2" ry="6" fill="${c}"/><ellipse cx="-1.4" cy="7" rx="1.2" ry="2.2" fill="#fff" opacity=".7"/>`,
+  flake:()=>`<path d="M0 0 V4" stroke="#c9962b" stroke-width="1"/><g stroke="#f4fbff" stroke-width="2" stroke-linecap="round" transform="translate(0 14)"><path d="M0 -10 V10 M-8.7 -5 L8.7 5 M-8.7 5 L8.7 -5"/><path d="M-3 -7 L0 -4 3 -7 M-3 7 L0 4 3 7" stroke-width="1.4" fill="none"/></g>`,
+  icicle:()=>`<path d="M0 0 V3" stroke="#c9962b" stroke-width="1"/><path d="M-4 3 H4 L0.6 30 H-.6Z" fill="#cfe6ff"/><path d="M-1.5 5 L-.4 22" stroke="#fff" stroke-width="1"/>`
+};
+const kinds=['ball','ball','ball','ball','bell','star','cane','heart','light','light','flake','icicle'];
+const KEY='yalynka-orns-v1';
+let saved=[];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))saved=s.filter(o=>Array.isArray(o)&&isFinite(o[0])&&isFinite(o[1])&&T[o[2]]&&cols[o[3]]!==undefined)}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+const hang=([x,y,k,ci],fresh)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${x} ${y})`);
+  g.innerHTML=`<g class="orn"${fresh?'':' style="animation:none"'}><g class="sw" style="--d:${(2.4+Math.random()*2).toFixed(2)}s;animation-delay:-${(Math.random()*3).toFixed(2)}s">${T[k](cols[ci])}</g></g>`;
+  orns.append(g);
+};
+saved.forEach(o=>hang(o,false));
+const add=(x,y)=>{
+  const o=[Math.round(x*10)/10,Math.round(y*10)/10,kinds[Math.floor(Math.random()*kinds.length)],Math.floor(Math.random()*cols.length)];
+  hang(o,true);saved.push(o);if(saved.length>200){saved.shift();orns.firstChild.remove()}
+  store();$('hint').textContent='Чудово! Торкайтеся ще 🎄';
+};
+$('boughs').addEventListener('click',e=>{
+  const p=room.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+  const q=p.matrixTransform(tree.getScreenCTM().inverse());add(q.x,q.y);
+});
+tree.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const t=.15+Math.random()*.8,y=34+338*t,w=(14+t*124)*.8;add(150+(Math.random()*2-1)*w,y)}});
+$('clear').addEventListener('click',()=>{orns.innerHTML='';saved=[];store();$('hint').textContent='Торкніться ялинки — і на ній з’явиться іграшка'});
+
+/* snow outside the window */
+const ws=$('wsnow'),fl=[];
+for(let i=0;i<45;i++){const c=document.createElementNS(NS,'circle');const f={c,x:236+Math.random()*170,y:250+Math.random()*270,r:1+Math.random()*2.2,s:.3+Math.random()*.6,d:Math.random()*6};c.setAttribute('r',f.r);ws.append(c);fl.push(f)}
+const snow=()=>{for(const f of fl){if(!still){f.y+=f.s;f.d+=.02;if(f.y>520){f.y=252;f.x=236+Math.random()*170}}f.c.setAttribute('cx',(f.x+Math.sin(f.d)*3).toFixed(1));f.c.setAttribute('cy',f.y.toFixed(1))}if(!still)requestAnimationFrame(snow)};
+snow();
+}
+</script>
+</body>
+</html>
