@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Прикрась ялинку</title>
-<meta name="claude:search" content="Святкова вітальна листівка з ялинкою посеред затишної кімнати з вікном, за яким падає сніг, каміном з вогнем і подарунками. Ялинка спочатку без прикрас: де торкнешся, там з'являється іграшка — кулька, дзвіночок, зірочка, льодяник, вогник чи сніжинка. Схоже на інтерактивну новорічну листівку чи гру «прикрась ялинку».">
+<meta name="claude:search" content="Святкова вітальна листівка з ялинкою посеред затишної кімнати з вікном, за яким падає сніг, каміном з вогнем і подарунками. Ялинка спочатку без прикрас; кнопки додають зірку на верхівку і гірлянду вогників, кожен дотик дзвенить дзвіночком. Де торкнешся, там з'являється іграшка — кулька, дзвіночок, зірочка, льодяник, вогник чи сніжинка. Схоже на інтерактивну новорічну листівку чи гру «прикрась ялинку».">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,13 +12,21 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--wall);color:var(--cream);font:16px/1.45 Nunito,system-ui,-apple-system,sans-serif;overflow:hidden}
-svg#room{position:fixed;inset:0;width:100%;height:100%;overflow:visible;display:block}
+svg#room{position:fixed;top:0;left:0;width:100%;height:calc(100% - 74px - env(safe-area-inset-bottom));overflow:visible;display:block}
 header{position:fixed;top:0;left:0;right:0;z-index:2;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;text-shadow:0 2px 12px rgba(40,0,10,.6)}
 .hi{margin:0;font-size:16px;font-weight:700;opacity:.9}
 h1{margin:0;font:400 clamp(42px,8.5vw,64px)/1.05 "Great Vibes",cursive;color:var(--cream)}
 .hint{margin:4px 0 0;font-size:15px;color:var(--gold);font-weight:700}
-#clear{position:fixed;z-index:2;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:rgba(255,243,220,.92);color:#5a1520;font:800 15px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);touch-action:manipulation}
-#clear:focus-visible,#tree:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+body{background:linear-gradient(to top,#8f5a32 0 120px,var(--wall) 120px)}
+nav{position:fixed;z-index:2;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+nav button{min-height:46px;padding:8px 11px;border:0;border-radius:999px;background:rgba(255,243,220,.94);color:#5a1520;font:800 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);touch-action:manipulation}
+nav button[aria-pressed=true]{background:var(--gold);color:#4a1018}
+nav button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.bulb{animation:tw 1.1s ease-in-out infinite alternate}
+.topstar{transform-box:fill-box;transform-origin:50% 50%;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both,pulse 2.4s ease-in-out .5s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.bulb,.topstar{animation:none}}
+#tree:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 #tree{cursor:pointer;outline:none}
 #boughs{touch-action:manipulation}
 .orn{transform-box:fill-box;transform-origin:50% 0;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
@@ -95,7 +103,9 @@ h1{margin:0;font:400 clamp(42px,8.5vw,64px)/1.05 "Great Vibes",cursive;color:var
   <g id="tree" transform="translate(375 239) scale(1.5)" tabindex="0" role="button" aria-label="Ялинка: натисніть, щоб додати іграшку">
     <path d="M141 330 L138 408 Q150 413 162 408 L159 330Z" fill="#4a2c17"/>
     <g id="boughs"></g>
+    <g id="garland"></g>
     <g id="orns"></g>
+    <g id="star"></g>
   </g>
   <!-- stand and gifts -->
   <path d="M556 826 H644 L634 884 H566Z" fill="#b3202d"/><rect x="552" y="820" width="96" height="12" rx="3" fill="#c9962b"/><rect x="560" y="852" width="80" height="6" fill="#c9962b"/>
@@ -103,7 +113,12 @@ h1{margin:0;font:400 clamp(42px,8.5vw,64px)/1.05 "Great Vibes",cursive;color:var
   <g><rect x="690" y="842" width="86" height="56" rx="4" fill="#2b5fb3"/><rect x="726" y="842" width="12" height="56" fill="#e8eef8"/><path d="M732 842 q-22 -20 -26 -2 q6 8 26 2 q22 -20 26 -2 q-6 8 -26 2" fill="#e8eef8"/></g>
   <g><rect x="500" y="866" width="56" height="40" rx="3" fill="#1d6b42"/><rect x="522" y="866" width="10" height="40" fill="#fff3dc"/></g>
 </svg>
-<button id="clear" type="button">Зняти іграшки</button>
+<nav>
+  <button id="bStar" type="button" aria-pressed="false">⭐ Зірка</button>
+  <button id="bLights" type="button" aria-pressed="false">💡 Вогники</button>
+  <button id="bSound" type="button" aria-pressed="true">🔔 Звук</button>
+  <button id="clear" type="button" aria-label="Зняти іграшки">🧹 Зняти</button>
+</nav>
 <script>
 {
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
@@ -156,13 +171,42 @@ saved.forEach(o=>hang(o,false));
 const add=(x,y)=>{
   const o=[Math.round(x*10)/10,Math.round(y*10)/10,kinds[Math.floor(Math.random()*kinds.length)],Math.floor(Math.random()*cols.length)];
   hang(o,true);saved.push(o);if(saved.length>200){saved.shift();orns.firstChild.remove()}
-  store();$('hint').textContent='Чудово! Торкайтеся ще 🎄';
+  store();ding();$('hint').textContent='Чудово! Торкайтеся ще 🎄';
 };
 $('boughs').addEventListener('click',e=>{
   const p=room.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
-  const q=p.matrixTransform(tree.getScreenCTM().inverse());add(q.x,q.y);
+  const q=p.matrixTransform(tree.getScreenCTM().inverse());if(q.y<62&&!st.star){setStar(true);ding(true);return}add(q.x,q.y);
 });
 tree.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const t=.15+Math.random()*.8,y=34+338*t,w=(14+t*124)*.8;add(150+(Math.random()*2-1)*w,y)}});
+/* settings: star, garland lights, sound */
+const SK='yalynka-set-v1';let st={star:false,lights:false,sound:true};
+try{const v=JSON.parse(localStorage.getItem(SK));if(v&&typeof v==='object')st={...st,star:!!v.star,lights:!!v.lights,sound:v.sound!==false}}catch(e){}
+const keep=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+const STAR=`<circle cx="150" cy="24" r="30" fill="url(#lg)" opacity=".9" class="glow"/><g class="topstar"><path d="M150 0 l7.4 15.6 17.1 2 -12.6 11.7 3.4 16.9 -15.3 -8.6 -15.3 8.6 3.4 -16.9 -12.6 -11.7 17.1 -2z" fill="#ffd24a" stroke="#c98a12" stroke-width="1.5"/><path d="M150 8 l3 7" stroke="#fff6cf" stroke-width="2" stroke-linecap="round"/></g>`;
+const setStar=on=>{st.star=on;$('star').innerHTML=on?STAR:'';$('bStar').setAttribute('aria-pressed',on);keep()};
+let garland='';
+{const bc=['#ff4d5e','#ffd24a','#4cc9f0','#7cff8a','#ff9ff3'];let wire='',bulbs='',n=0;
+ for(let k=0;k<6;k++){const t1=.12+k*.15,t2=t1+.13,y1=34+338*t1,y2=34+338*t2,w1=(14+t1*124)*.95,w2=(14+t2*124)*.95,dir=k%2?-1:1;
+  const x1=150-dir*w1,x2=150+dir*w2,cx=150,cy=(y1+y2)/2+16;
+  wire+=`M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} `;
+  const m=7+k*2;for(let i=0;i<=m;i++){const t=i/m,x=(1-t)**2*x1+2*(1-t)*t*cx+t*t*x2,y=(1-t)**2*y1+2*(1-t)*t*cy+t*t*y2;
+   bulbs+=`<g class="bulb" style="animation-delay:-${((n*.37)%1.1).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="url(#lg)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${bc[n%5]}"/></g>`;n++}}
+ garland=`<path d="${wire}" fill="none" stroke="#2a3a2a" stroke-width="1"/>${bulbs}`}
+const setLights=on=>{st.lights=on;$('garland').innerHTML=on?garland:'';$('bLights').setAttribute('aria-pressed',on);keep()};
+const setSound=on=>{st.sound=on;const b=$('bSound');b.setAttribute('aria-pressed',on);b.textContent=on?'🔔 Звук':'🔕 Без звуку';keep()};
+setStar(st.star);setLights(st.lights);setSound(st.sound);
+let ac=null;const notes=[1047,1175,1319,1568,1760,2093];
+function ding(big){
+  if(!st.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const f=big?784:notes[Math.floor(Math.random()*notes.length)],t=ac.currentTime,out=ac.createGain();
+    out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(big?.32:.22,t+.01);out.gain.exponentialRampToValueAtTime(.0001,t+(big?2.2:1.3));out.connect(ac.destination);
+    for(const [m,a] of [[1,1],[2.76,.35],[5.4,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;g.gain.value=a;o.connect(g).connect(out);o.start(t);o.stop(t+(big?2.3:1.4))}
+  }catch(e){}
+}
+$('bStar').addEventListener('click',()=>{setStar(!st.star);if(st.star)ding(true)});
+$('bLights').addEventListener('click',()=>{setLights(!st.lights);if(st.lights)ding()});
+$('bSound').addEventListener('click',()=>{setSound(!st.sound);if(st.sound)ding()});
 $('clear').addEventListener('click',()=>{orns.innerHTML='';saved=[];store();$('hint').textContent='Торкніться ялинки — і на ній з’явиться іграшка'});
 
 /* snow outside the window */
