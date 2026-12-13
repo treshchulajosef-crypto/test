@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Німецькі слова: магазин</title>
+<meta name="claude:search" content="Картки для вивчення німецьких слів на тему магазину і покупок. На картці слово українською, після натискання картка перевертається і показує німецьке слово з артиклем der, die чи das, виділеним кольором. Кнопки «Знаю» і «Ще повторити», лічильник прогресу, світлий фон. Схоже на флеш-картки для вивчення мов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7e6;--ink:#1f2433;--mut:#6b6f7d;--der:#1d5fd1;--die:#d3263f;--das:#1c8f4e;--acc:#ffb020}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{flex:1;display:flex;flex-direction:column;gap:16px;width:100%;max-width:520px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:22px;font-weight:800;line-height:1.1}
+.count{font-weight:700;color:var(--mut);white-space:nowrap}
+.bar{height:10px;border-radius:99px;background:#f1e3c4;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .4s}
+.scene{flex:1;min-height:260px;perspective:1200px}
+.card{position:relative;width:100%;height:100%;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.card.flip{transform:rotateY(180deg)}
+.card.nt{transition:none}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;border-radius:28px;background:#fff;box-shadow:0 2px 0 #f0dfbd,0 14px 34px rgba(120,80,0,.14);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.back{transform:rotateY(180deg)}
+.lang{font-size:15px;font-weight:700;color:var(--mut)}
+.word{font-size:clamp(34px,11vw,52px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.art{font-weight:800}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+.hint{font-size:15px;color:var(--mut)}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.btns button,.again{min-height:64px;border:0;border-radius:20px;font:800 20px Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.know{background:var(--das);color:#fff;box-shadow:0 4px 0 #126b39}
+.rep{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e6d3ac,inset 0 0 0 2px #e6d3ac}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid var(--der);outline-offset:3px}
+.legend{display:flex;justify-content:center;gap:18px;font-weight:800;font-size:15px}
+.done{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.done h2{margin:0;font-size:32px;line-height:1.1}
+.done p{margin:0;color:var(--mut)}
+.again{background:var(--acc);color:var(--ink);padding:0 32px;box-shadow:0 4px 0 #c98400}
+.fin .scene,.fin .btns,.fin .legend{display:none}.fin .done{display:flex}
+@media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <header><h1>Магазин і покупки</h1><span class="count" id="count">Залишилось: 30 з 30</span></header>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="scene">
+    <button class="card" id="card" type="button" aria-label="Перевернути картку">
+      <div class="face front"><span class="lang">Українською</span><span class="word" id="ua"></span><span class="hint">Торкніться, щоб побачити німецькою</span></div>
+      <div class="face back"><span class="lang">Німецькою</span><span class="word" id="de"></span><span class="hint" id="ua2"></span></div>
+    </button>
+  </div>
+  <div class="legend"><span class="der">der</span><span class="die">die</span><span class="das">das</span></div>
+  <div class="btns">
+    <button class="rep" id="rep" type="button">Ще повторити</button>
+    <button class="know" id="know" type="button">Знаю</button>
+  </div>
+  <section class="done">
+    <h2>Молодець! 🎉</h2>
+    <p>Усі 30 слів вивчено.</p>
+    <button class="again" id="again" type="button">Почати знову</button>
+  </section>
+</main>
+<script>
+{
+const W=[
+['магазин','der','Laden'],['супермаркет','der','Supermarkt'],['гроші','das','Geld'],
+['ціна','der','Preis'],['каса','die','Kasse'],['чек','der','Kassenbon'],
+['кошик','der','Korb'],['візок','der','Einkaufswagen'],['пакет','die','Tüte'],
+['гаманець','der','Geldbeutel'],['банківська картка','die','Bankkarte'],['продавець','der','Verkäufer'],
+['знижка','der','Rabatt'],['акція','das','Angebot'],['черга','die','Schlange'],
+['полиця','das','Regal'],['розмір','die','Größe'],['одяг','die','Kleidung'],
+['хліб','das','Brot'],['молоко','die','Milch'],['масло','die','Butter'],
+['сир','der','Käse'],['яйце','das','Ei'],['яблуко','der','Apfel'],
+['м’ясо','das','Fleisch'],['вода','das','Wasser'],['сік','der','Saft'],
+['овочі','das','Gemüse'],['фрукти','das','Obst'],['пляшка','die','Flasche']
+];
+const KEY='flashcards-shop-v1',$=id=>document.getElementById(id);
+const card=$('card'),app=$('app');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>shuffle(W.map((_,i)=>i));
+let q;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.every(i=>Number.isInteger(i)&&W[i]))q=s}catch(e){}
+if(!q)q=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(q))}catch(e){}};
+const show=()=>{
+  card.classList.add('nt');card.classList.remove('flip');void card.offsetWidth;card.classList.remove('nt');
+  $('count').textContent=`Залишилось: ${q.length} з ${W.length}`;
+  $('bar').style.width=(W.length-q.length)/W.length*100+'%';
+  app.classList.toggle('fin',!q.length);
+  if(!q.length)return;
+  const [ua,art,de]=W[q[0]];
+  $('ua').textContent=ua;$('ua2').textContent=ua;
+  $('de').innerHTML='';
+  const a=document.createElement('span');a.className='art '+art;a.textContent=art+' ';
+  $('de').append(a,document.createTextNode(de));
+};
+card.addEventListener('click',()=>card.classList.toggle('flip'));
+$('know').addEventListener('click',()=>{q.shift();save();show()});
+$('rep').addEventListener('click',()=>{const i=q.shift();q.splice(Math.min(q.length,3+Math.floor(Math.random()*3)),0,i);save();show()});
+$('again').addEventListener('click',()=>{q=fresh();save();show()});
+show();
+}
+</script>
+</body>
+</html>
