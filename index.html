@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вітальна листівка</title>
-<meta name="claude:search" content="Зимова вітальна листівка з побажаннями та анімованими сніжинками, що падають на синьому нічному тлі. Має велику природну смереку з легким снігом, теплими вогниками та зіркою, засніжені пагорби і пагорбів та кнопку, що посилює снігопад. Схожа на новорічну чи різдвяну листівку.">
+<meta name="claude:search" content="Зимова вітальна листівка з побажаннями та анімованими сніжинками, що падають на синьому нічному тлі. Має велику природну смереку з легким снігом, теплими вогниками та зіркою, засніжені пагорби і пагорбів та кнопку, що посилює снігопад. Під нею посилання на картки з німецькими словами. Схожа на новорічну чи різдвяну листівку.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -30,6 +30,9 @@ h1{margin:.1em 0 .15em;font:400 clamp(44px,9vw,84px)/1.05 "Great Vibes",cursive;
 button{font:700 16px Nunito,sans-serif;min-height:44px;padding:10px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(230,57,70,.4);transition:transform .15s}
 button:hover{transform:translateY(-2px)}
 button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
+.go{margin:1.2em 0 0}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--snow);font-weight:700;text-underline-offset:4px}
+.go a:focus-visible{outline:3px solid var(--snow);outline-offset:3px;border-radius:8px}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
@@ -57,6 +60,7 @@ button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
     <h1>József Trescsula</h1>
     <p class="wish">Нехай зима принесе тепло рідних сердець, а новий рік — <b>здоров'я</b>, <b>радість</b> і багато щасливих днів. Хай кожна сніжинка несе маленьке диво саме для тебе!</p>
     <button id="more" type="button">Більше снігу ❄</button>
+    <p class="go"><a href="flashcards.html">Німецькі слова: магазин →</a></p>
   </div>
 </main>
 <script>

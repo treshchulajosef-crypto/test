@@ -16,7 +16,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-
 main{flex:1;display:flex;flex-direction:column;gap:16px;width:100%;max-width:520px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{margin:0;font-size:22px;font-weight:800;line-height:1.1}
-.count{font-weight:700;color:var(--mut);white-space:nowrap}
+.count{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-weight:800;font-size:20px;line-height:1.1;white-space:nowrap}
+.count small{font-size:13px;font-weight:700;color:var(--mut)}
 .bar{height:10px;border-radius:99px;background:#f1e3c4;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .4s}
 .scene{flex:1;min-height:260px;perspective:1200px}
@@ -51,7 +52,7 @@ button:focus-visible{outline:3px solid var(--der);outline-offset:3px}
 </head>
 <body>
 <main id="app">
-  <header><h1>Магазин і покупки</h1><span class="count" id="count">Залишилось: 30 з 30</span></header>
+  <header><h1>Магазин і покупки</h1><span class="count"><small>Залишилось</small><span id="count">30 з 30</span></span></header>
   <div class="bar"><i id="bar"></i></div>
   <div class="scene">
     <div class="card" id="card" role="button" tabindex="0" aria-label="Перевернути картку">
@@ -79,7 +80,7 @@ const W=[
 ['гаманець','der','Geldbeutel'],['банківська картка','die','Bankkarte'],['продавець','der','Verkäufer'],
 ['знижка','der','Rabatt'],['акція','das','Angebot'],['черга','die','Schlange'],
 ['полиця','das','Regal'],['розмір','die','Größe'],['одяг','die','Kleidung'],
-['хліб','das','Brot'],['молоко','die','Milch'],['масло','die','Butter'],
+['хліб','das','Brot'],['молоко','die','Milch'],['масло (вершкове)','die','Butter'],
 ['сир','der','Käse'],['яйце','das','Ei'],['яблуко','der','Apfel'],
 ['м’ясо','das','Fleisch'],['вода','das','Wasser'],['сік','der','Saft'],
 ['овочі','das','Gemüse'],['фрукти','das','Obst'],['пляшка','die','Flasche']
@@ -94,7 +95,7 @@ if(!q)q=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(q))}catch(e){}};
 const show=()=>{
   card.classList.add('nt');card.classList.remove('flip');void card.offsetWidth;card.classList.remove('nt');
-  $('count').textContent=`Залишилось: ${q.length} з ${W.length}`;
+  $('count').textContent=`${q.length} з ${W.length}`;
   $('bar').style.width=(W.length-q.length)/W.length*100+'%';
   app.classList.toggle('fin',!q.length);
   if(!q.length)return;
